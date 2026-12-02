@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>网络赛道速成复习 · 华为ICT大赛江苏省决赛</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d23; --muted:#5b6472; --line:#e2e6ec;
+  --red:#c8102e; --red-soft:#fdeef0; --green:#0e7a3d; --green-soft:#e6f4ec;
+  --blue:#175cd3; --blue-soft:#eaf1fe; --amber:#9a6700; --amber-soft:#fdf3d7;
+  --chip:#eef1f5; --shadow:0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121418; --card:#1c1f26; --ink:#eceff4; --muted:#a7b0bf; --line:#2c313c;
+  --red:#ff5c74; --red-soft:#3a1d24; --green:#4cc38a; --green-soft:#173528;
+  --blue:#7aa7ff; --blue-soft:#1d2c4d; --amber:#f2c14e; --amber-soft:#3a3013;
+  --chip:#262b35; --shadow:0 1px 3px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:36px}
+a{color:var(--blue)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:28px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:4px 0;max-width:46em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:var(--shadow)}
+.fact b{color:var(--red)}
+.countdown{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.cd{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;text-align:center;min-width:76px}
+.cd .n{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd .u{font-size:12px;opacity:.75}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:40px}
+nav.tabs button.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+section.page{display:none;padding-top:20px}
+section.page.on{display:block}
+h2.sec{font-size:21px;margin:26px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:var(--shadow)}
+.mod h3{margin:0 0 4px;font-size:18px}
+.mod h3 .no{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:0 8px;margin-right:8px;font-size:14px;vertical-align:2px}
+.diagram{background:var(--chip);border-radius:10px;padding:12px;overflow-x:auto;margin:10px 0}
+.diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.kv{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+@media(min-width:720px){.kv{grid-template-columns:1fr 1fr}}
+.kv .cell{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.kv .cell b.t{display:block;margin-bottom:2px}
+.warn{background:var(--amber-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:10px}
+.warn b{color:var(--amber)}
+code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.92em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--chip);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.toolbar select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+.stat b{font-size:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.q .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:12px;border-radius:999px;padding:2px 9px;font-weight:600}
+.b-off{background:var(--blue-soft);color:var(--blue)}
+.b-pre{background:var(--green-soft);color:var(--green)}
+.b-pra{background:var(--chip);color:var(--muted)}
+.b-type{background:var(--red-soft);color:var(--red)}
+.b-mod{background:var(--chip);color:var(--muted)}
+.q .stem{font-weight:600;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;margin:0 0 8px;font-size:15px;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--muted)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt:disabled{cursor:default;opacity:1}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 16px;font-size:15px;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn.small{padding:4px 12px;min-height:36px;font-size:14px}
+.expl{display:none;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:14.5px}
+.expl.show{display:block}
+.expl .verdict{font-weight:700}
+.ok{color:var(--green)} .bad{color:var(--red)}
+.src{color:var(--muted);font-size:13px;margin-top:6px}
+.plan-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.plan-day h3{margin:0 0 8px;font-size:17px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.check:hover{background:var(--chip)}
+.check input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--red)}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted);background:var(--card)}
+.note{background:var(--blue-soft);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:14px 0}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>网络赛道速成复习</h1>
+    <p>第十一届华为 ICT 大赛 · 江苏省实践赛决赛 · 网络赛道（高教组）。基础不好不怕，3 天就抓一件事：把高频考点记牢、把题刷出手感。</p>
+    <div class="facts">
+      <span class="fact">📅 <b>12 月 5 日 16:30–18:00</b></span>
+      <span class="fact">📍 南京信息工程大学 揽江楼（浦口区宁六路 219 号）</span>
+      <span class="fact">📝 只考理论：90 分钟 · 200 题（判断/单选/多选）</span>
+      <span class="fact">👥 3 人一组，各自独立答题交 3 份卷</span>
+      <span class="fact">✅ 团队分不低于总分 60% 才算有效成绩</span>
+    </div>
+    <div class="countdown" id="cd" aria-label="开考倒计时"></div>
+    <p class="sub" id="cd-note"></p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="learn" class="on">📖 知识点速记</button>
+    <button data-tab="quiz">✏️ 刷题</button>
+    <button data-tab="wrong">📕 错题本 <span id="wrong-count"></span></button>
+    <button data-tab="plan">🗓️ 3 天计划</button>
+    <button data-tab="day">🎒 比赛当天</button>
+  </nav>
+
+  <section class="page on" id="page-learn">
+    <h2 class="sec">11 个模块速记：先看图，再记话</h2>
+    <p class="sub">每个模块一张结构/流程图 + 大白话讲解 + 易错提醒。图看不懂没关系，先把加粗的那句话记住，刷题时自然就通了。</p>
+    <div id="modules"></div>
+  </section>
+
+  <section class="page" id="page-quiz">
+    <h2 class="sec">刷题：答完立刻判分看解析</h2>
+    <p class="sub">题库分三类，逐题标了来源：<span class="badge b-off">官方往年题</span> 只收公开可查的（官网/学习空间样题、公开流传往届题，附出处）；<span class="badge b-pre">自编预测题</span> 按今年大纲高频点出；<span class="badge b-pra">自编练习题</span> 练手感查漏。查不到官方原题的模块，不拿自编题冒充。</p>
+    <div class="toolbar">
+      <label>题源 <select id="f-src"><option value="">全部</option><option value="off">官方往年题</option><option value="pre">自编预测题</option><option value="pra">自编练习题</option></select></label>
+      <label>模块 <select id="f-mod"><option value="">全部模块</option></select></label>
+      <label>状态 <select id="f-state"><option value="">全部</option><option value="todo">未做</option><option value="done">已做</option></select></label>
+      <button class="btn small" id="btn-reset">清空刷题记录</button>
+    </div>
+    <div class="stats" id="quiz-stats"></div>
+    <div id="quiz-list"></div>
+  </section>
+
+  <section class="page" id="page-wrong">
+    <h2 class="sec">错题本</h2>
+    <p class="sub">答错的题自动进来；在这里重答，答对了自动移出。考前最后一晚只看这里就够了。</p>
+    <div id="wrong-list"></div>
+  </section>
+
+  <section class="page" id="page-plan">
+    <h2 class="sec">3 天复习计划（12 月 2 日晚 – 12 月 5 日上午）</h2>
+    <p class="sub">勾选会存在你自己的浏览器里，换设备不互通。每天的顺序是：先看速记图 → 再刷对应模块的题 → 错题进错题本，睡前扫一遍。</p>
+    <div id="plan-list"></div>
+  </section>
+
+  <section class="page" id="page-day">
+    <h2 class="sec">比赛当天清单</h2>
+    <p class="sub">12 月 5 日照着勾，别把分丢在考场外。</p>
+    <div class="plan-day"><h3>🎒 出门前</h3><div id="check-1"></div></div>
+    <div class="plan-day"><h3>🖥️ 到场后（提前 30 分钟，16:00 前进场）</h3><div id="check-2"></div></div>
+    <div class="plan-day"><h3>⚠️ 考场铁律</h3><div id="check-3"></div></div>
+    <div class="note">考点离学校远：南京信息工程大学在浦口区宁六路 219 号，网络（高教）考场在揽江楼 N101、N102、N105、N107–N108、N109、N110，具体座位以揽江楼外考试指引为准。建议 14:30 前出发，留足堵车和找考场的时间。</div>
+  </section>
+
+  <footer>
+    <p>本页是单个自包含 HTML 文件，不依赖任何服务器和外部请求，可直接放到 GitHub Pages 或发文件给队友离线打开。刷题进度、错题本、勾选都用浏览器 localStorage 存在各自设备上。</p>
+    <p>题目来源说明：官方往年题来自华为人才在线/实践赛学习空间公开样题与公开流传的往届题整理，出处见每题下方；预测题与练习题为按 HCIA-Datacom 大纲自编，仅供备考练习。考试信息以组委会正式通知为准。</p>
+    <p><button class="btn small" id="btn-export">⬇️ 导出本页为单个 HTML 文件</button></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============ 模块速记数据 ============ */
+var C = {ink:"currentColor"};
+function svgWrap(inner){return '<svg viewBox="0 0 640 190" role="img" aria-hidden="true" style="color:var(--ink)">'+inner+'</svg>';}
+function box(x,y,w,t,s){return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="44" rx="9" fill="var(--card)" stroke="var(--muted)"/><text x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+37)+'" text-anchor="middle" font-size="11.5" fill="var(--muted)">'+(s||"")+'</text></g>';}
+function arrow(x1,y,x2){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="var(--red)" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="var(--red)"/></marker></defs>';}
+
+var MODULES=[
+{id:"m1",no:1,title:"网络基础与 OSI / TCP-IP",fig:svgWrap(box(20,20,130,"应用层","HTTP / FTP")+box(175,20,130,"传输层","TCP / UDP")+box(330,20,130,"网络层","IP / ICMP")+box(485,20,135,"数据链路层","MAC / 交换机")+arrow(150,42,175)+arrow(305,42,330)+arrow(460,42,485)+box(20,110,280,"物理层：网线、光纤","比特流")+box(340,110,280,"记法：物链网传应（从下往上）","TCP/IP 常合并为 4 层")),
+ points:[["一句话记住","把上网想成寄快递：应用层=写信内容，传输层=选顺丰还是邮政（靠谱/快），网络层=写收件地址（IP），链路层=一段段接力送，物理层=公路本身。"],["必背对照","交换机在<b>二层</b>看 MAC；路由器在<b>三层</b>看 IP；TCP 靠谱（要确认、会重发），UDP 快但不保证送到（直播、语音常用）。"],["PDU 叫法","链路层叫<b>帧</b>、网络层叫<b>包</b>、传输层叫<b>段</b>，考试爱挖这个坑。"]],
+ warn:"OSI 是 7 层（物链网传会表应），TCP/IP 是 4 层，别数错；封装是数据从上往下逐层加头，解封装反过来。"},
+{id:"m2",no:2,title:"IP 编址与子网划分",fig:svgWrap(box(20,30,180,"192.168.1.0 / 24","网络位 24 · 主机位 8")+box(250,30,170,"可用主机 = 2⁸ − 2","= 254 台")+box(470,30,150,"广播地址","192.168.1.255")+box(20,115,290,"/26 每段 64 个 · 步长 64","0 / 64 / 128 / 192")+box(330,115,290,"私有地址：10 / 172.16–31 / 192.168","不用花钱、上不了公网")),
+ points:[["一句话记住","IP 地址 = 小区地址 + 门牌号。掩码里 1 的个数决定小区有多大：/24 就是前 24 位是小区名，后 8 位是门牌。"],["必背算法","主机位数 = 32 − 掩码长度；可用主机 = 2^主机位 − 2（减掉网络地址和广播地址）。/26 步长 64，/27 步长 32，/28 步长 16。"],["地址分类","A 类 1–126、B 类 128–191、C 类 192–223；127 是环回地址（自己测自己）；0.0.0.0 表示任意/默认。"]],
+ warn:"算可用主机千万别忘 −2；题目问“最多容纳 X 台主机”要选刚好够用的最小子网，这是送分也是送命题。"},
+{id:"m3",no:3,title:"静态路由与 OSPF 基础",fig:svgWrap(box(20,30,170,"路由器查路由表","最长掩码优先")+box(240,30,170,"静态路由","管理员手写")+box(460,30,160,"OSPF","自己学路")+arrow(190,52,240)+arrow(410,52,460)+box(20,115,290,"OSPF：Hello 打招呼建邻居","DR/BDR 选举省流量")+box(330,115,290,"默认路由 0.0.0.0/0","没路时走这里出门")),
+ points:[["一句话记住","路由表 = 导航软件的路单：去某个网段，下一跳走谁。查表规则是<b>最长掩码优先</b>——地址越具体越优先。"],["静态 vs 动态","静态路由是手写的便签，简单但网络大了维护累；OSPF 是路由器们自己开会交换地图（链路状态），收敛快、大网常用。"],["OSPF 必背","用 Hello 报文交朋友；广播网络里选 DR（班长）/BDR（副班长）转发消息，按优先级→Router ID 选；开销 Cost 与带宽成反比，带宽越大 Cost 越小。"]],
+ warn:"路由优先级（Preference）：直连 0 ＜ OSPF 10 ＜ 静态 60 ＜ RIP 100，数字越小越优先；和 Cost 不是一回事，别混。"},
+{id:"m4",no:4,title:"VLAN 与 STP",fig:svgWrap(box(20,30,180,"VLAN 10 财务部","逻辑隔离")+box(240,30,180,"VLAN 20 市场部","互不串门")+box(460,30,160,"Trunk 干道","一条线跑多 VLAN")+box(20,115,290,"Access 口：接电脑 · 1 个 VLAN","")+box(330,115,290,"STP：剪掉多余的线防环路","选根桥 → 堵冗余口")),
+ points:[["一句话记住","VLAN = 在一栋楼里砌墙分办公室：同一台交换机上，不同 VLAN 的电脑默认互不相通，像分成了几台小交换机。"],["两种口","Access 口接电脑、只属于 1 个 VLAN；Trunk 口接交换机之间，一条线同时跑多个 VLAN（靠 802.1Q 标签区分）。"],["STP 干啥","交换机之间多接一条备用线会成环、广播满天飞（广播风暴）。STP 就像交通指挥：选一台根桥，把多余的口先堵上，线路坏了再放开。"]],
+ warn:"不同 VLAN 通信必须经过三层（路由器/三层交换机）；根桥选举比 BID：优先级越小越优先，相同比 MAC 越小。"},
+{id:"m5",no:5,title:"ACL 访问控制列表",fig:svgWrap(box(20,30,150,"报文进来","源 IP / 目的 IP")+box(220,30,180,"ACL 规则从上往下查","第一条命中就执行")+box(450,30,170,"允许 / 拒绝","Permit / Deny")+arrow(170,52,220)+arrow(400,52,450)+box(20,115,290,"基本 ACL 2000–2999：只看源 IP","")+box(330,115,290,"高级 ACL：3000–3999 看源+目的+端口","")),
+ points:[["一句话记住","ACL = 门口保安手里的名单：从第一条开始逐条核对，命中一条就照着办（放行或拦下），后面的不再看。"],["必背","最后有一条看不见的规则：<b>默认拒绝全部</b>。所以只写拒绝规则、忘写允许，等于全拦。通配符掩码和子网掩码正好反着写（0 表示要查、1 表示不管）。"],["分类","基本 ACL 只看源 IP，离目的越近放越好；高级 ACL 能看端口（如拦 23 号 Telnet），离源越近放越好。"]],
+ warn:"规则顺序决定生死：把范围大的拒绝写在允许前面，会把该放的也拦掉；考试常给顺序让你判断结果。"},
+{id:"m6",no:6,title:"NAT 地址转换",fig:svgWrap(box(20,30,170,"内网 192.168.1.5","私有地址")+box(240,30,170,"NAT 路由器","换地址+记小本本")+box(460,30,160,"公网 202.x.x.x","出门用的地址")+arrow(190,52,240)+arrow(410,52,460)+box(20,115,290,"NAPT：靠端口区分是谁","全家共用 1 个公网 IP")+box(330,115,290,"回包按记录原路返回","转换表是关键")),
+ points:[["一句话记住","NAT = 小区门卫代收快递：家里人（私有 IP）寄东西统一写门卫的地址（公网 IP），门卫记下谁寄的，回件来了再转交本人。"],["必背","解决 IPv4 地址不够用；NAPT 用<b>端口号</b>区分不同内网主机，一个公网 IP 能带一大家子。静态 NAT 是一对一固定映射（服务器对外发布常用）。"],["方向","出门改源地址，回家改目的地址；NAT 一般配在连接外网的边界路由器上。"]],
+ warn:"NAT 只改 IP（和端口），不加密、不保密，别把它当安全手段；内网互访不经过 NAT。"},
+{id:"m7",no:7,title:"DHCP 自动发地址",fig:svgWrap(box(15,30,130,"① Discover","新来的，求地址")+box(170,30,130,"② Offer","给你这个行不")+box(325,30,130,"③ Request","好，我就要它")+box(480,30,140,"④ ACK","成交，记好了")+arrow(145,52,170)+arrow(300,52,325)+arrow(455,52,480)+box(20,115,290,"DORA：发现→提供→请求→确认","前两步是广播")+box(330,115,290,"租期到了要续租","中继：帮跨网段转发请求")),
+ points:[["一句话记住","DHCP = 酒店前台：你一进门（开机）就自动给你房卡（IP 地址）、告诉你餐厅在哪（网关）、广播室在哪（DNS），不用自己挨个问。"],["必背流程","DORA 四步按顺序背：Discover → Offer → Request → ACK。客户端一开始没地址，只能扯着嗓子广播（源地址 0.0.0.0，目的 255.255.255.255）。"],["中继","DHCP 服务器和电脑不在同一网段时，广播过不去，需要 DHCP 中继（一般在网关上）帮忙转发。"]],
+ warn:"Offer 阶段服务器给的还只是“提议”，Request 之后 ACK 了才算正式拿到；考试爱在四步顺序上挖坑。"},
+{id:"m8",no:8,title:"IPv6 基础",fig:svgWrap(box(20,30,180,"128 位地址","IPv4 是 32 位")+box(250,30,170,"冒号分 8 组","每组 4 个十六进制")+box(470,30,150,":: 可缩写一次","连续的 0")+box(20,115,290,"::1 环回 / fe80:: 链路本地","")+box(330,115,290,"无广播，改用组播","自动配置 SLAAC")),
+ points:[["一句话记住","IPv6 = 把门牌号从 8 位数升级成长长一串，地址多到给每粒沙子发一个都够，所以不用再靠 NAT 省地址。"],["必背","128 位、冒号十六进制；连续的 0 可以用 :: 缩写，但<b>只能用一次</b>；没有广播了，改用组播和任播。"],["常见前缀","::1 是环回（相当于 127.0.0.1）；fe80::/10 是链路本地地址，每台设备自动就有；全球单播以 2 或 3 开头（2000::/3）。"]],
+ warn:"IPv6 里没有 ARP 了，找邻居靠 ICMPv6 的邻居发现（NDP）；DHCPv6 存在，但 SLAAC 可以不用它自动配地址。"},
+{id:"m9",no:9,title:"WLAN 基础",fig:svgWrap(box(20,30,150,"AP 胖模式","自己管自己")+box(220,30,180,"AC + 瘦 AP","AC 统一指挥")+box(450,30,170,"SSID","Wi-Fi 的名字")+box(20,115,290,"2.4G 穿墙好速度慢","5G 速度快穿墙弱")+box(330,115,290,"信道 1 / 6 / 11 互不干扰","2.4G 必背")),
+ points:[["一句话记住","WLAN = 无线版的交换机：AP 是插座，AC 是总管。AP 少就各自为政（胖 AP），AP 多了交给 AC 统一管（瘦 AP），换办公室走动不断线靠漫游。"],["必背","2.4GHz 穿墙好、速度慢、信道少（1/6/11 互不重叠）；5GHz 快但穿墙弱。SSID 是 Wi-Fi 名字，BSSID 是 AP 的 MAC。"],["组网","AC+瘦AP 是企业主流：配置只在 AC 上做，AP 只负责发信号；CAPWAP 隧道是 AC 管 AP 的“电话线”。"]],
+ warn:"WPA3 比 WPA2 更安全，企业网用 802.1X 认证；别把 SSID 和 BSSID 弄反。"},
+{id:"m10",no:10,title:"网络安全基础",fig:svgWrap(box(20,30,150,"防火墙","按规则守大门")+box(220,30,170,"安全区域","Trust / DMZ / Untrust")+box(450,30,170,"VPN","公网上挖条隧道")+box(20,115,290,"DMZ：放对外服务器","内外都要防")+box(330,115,290,"AAA：认证+授权+计费","你是谁/能干啥/记账")),
+ points:[["一句话记住","安全三件套：防火墙是保安（按名单放人）、VPN 是加密隧道（在马路上挖地道说话）、AAA 是前台登记（先验身份证，再给权限，还记账）。"],["必背","防火墙按安全区域管流量：内网 Trust、外网 Untrust、对外服务器放 DMZ。默认区域间不通，要靠安全策略放行。"],["常见攻击","DDoS 是雇一堆人堵门；钓鱼是假通知骗密码；中间人是偷听还冒充。对策：加密、认证、最小权限。"]],
+ warn:"防火墙默认“未明确允许的都拒绝”；IPSec VPN 提供加密+完整性+身份验证，但它本身不负责选路。"},
+{id:"m11",no:11,title:"华为 VRP 常用命令",fig:svgWrap("<pre style='background:transparent;margin:0;font-size:13.5px'>&lt;Huawei&gt;  用户视图：只能看，不能改\n&lt;Huawei&gt; system-view        → 进系统视图\n[Huawei]  系统视图：改全局配置\n[Huawei-GigabitEthernet0/0/1]  接口视图\n[Huawei] display ip routing-table   看路由表\n[Huawei] display current-configuration  看当前配置\n[Huawei] save   保存配置（别忘！）</pre>"),
+ points:[["一句话记住","VRP 就像进大楼：用户视图是大厅（只能看），system-view 是进了办公室（能改），改完必须 save 存档，不然重启全没。"],["必背命令","<code>display</code> 开头全是“看”：看接口 <code>display interface</code>、看路由 <code>display ip routing-table</code>、看 VLAN <code>display vlan</code>；<code>undo</code> 是删除一条配置；Tab 键能补全命令，? 能看帮助。"],["视图层级","用户视图 &lt;&gt; → 系统视图 [ ] → 接口/协议视图；quit 退一层，return 一键回大厅。"]],
+ warn:"改完不 save 是经典翻车：断电重启配置全丢；shutdown 是关接口，别和 undo shutdown 弄反。"}
+];
+
+/* ============ 题库 ============ */
+/* type: j=判断 s=单选 m=多选; src: off=官方往年 pre=预测 pra=练习; ans: 正确选项下标数组 */
+var SRC_OFF="华为人才在线 / 实践赛学习空间公开样题及公开流传往届题整理";
+var Q=[
+/* m1 网络基础 */
+{m:"m1",t:"s",src:"off",q:"在 OSI 参考模型中，负责端到端可靠传输、具有流量控制功能的是哪一层？",o:["网络层","传输层","数据链路层","会话层"],a:[1],e:"传输层（TCP）负责端到端、确认重传和流量控制；网络层只负责选路。",s:SRC_OFF},
+{m:"m1",t:"j",src:"off",q:"判断：UDP 是面向连接的协议，传输前需要三次握手。",o:["正确","错误"],a:[1],e:"UDP 无连接、不握手、不保证可靠；三次握手是 TCP 的事。",s:SRC_OFF},
+{m:"m1",t:"s",src:"pre",q:"数据从应用层向下传递时，每层都会加上本层的头部，这个过程叫？",o:["解封装","封装","分片","复用"],a:[1],e:"上层数据往下走逐层加头叫封装；接收方逐层剥头叫解封装。"},
+{m:"m1",t:"s",src:"pre",q:"下列哪个协议工作在应用层？",o:["ICMP","ARP","DNS","IP"],a:[2],e:"DNS 是应用层；ICMP、IP 属网络层，ARP 属链路层范畴。"},
+{m:"m1",t:"s",src:"pra",q:"交换机根据什么转发数据帧？",o:["IP 地址","MAC 地址","端口号","域名"],a:[1],e:"交换机是二层设备，看帧里的目的 MAC 地址转发。"},
+{m:"m1",t:"m",src:"pra",q:"下列属于传输层协议的有？",o:["TCP","UDP","IP","HTTP"],a:[0,1],e:"TCP、UDP 是传输层；IP 是网络层，HTTP 是应用层。"},
+/* m2 子网 */
+{m:"m2",t:"s",src:"off",q:"网络 192.168.1.0/26 中，可用主机地址数量是？",o:["64","62","32","30"],a:[1],e:"主机位 6 位，2^6−2=62，减掉网络地址和广播地址。",s:SRC_OFF},
+{m:"m2",t:"s",src:"off",q:"下列哪个是私有 IP 地址？",o:["172.32.1.1","192.169.1.1","10.10.10.1","8.8.8.8"],a:[2],e:"私有段：10/8、172.16–31/12、192.168/16。172.32 已超出私有范围。",s:SRC_OFF},
+{m:"m2",t:"s",src:"pre",q:"需要容纳 50 台主机的网段，最合适的掩码长度是？",o:["/25","/26","/27","/28"],a:[1],e:"/26 可用 62 台，刚好够且不浪费；/27 只有 30 台不够。"},
+{m:"m2",t:"j",src:"pre",q:"判断：192.168.1.64/26 的广播地址是 192.168.1.127。",o:["正确","错误"],a:[0],e:"/26 步长 64，该段为 .64–.127，最后一个就是广播地址。"},
+{m:"m2",t:"s",src:"pra",q:"255.255.255.240 对应的前缀长度是？",o:["/26","/27","/28","/29"],a:[2],e:"240=11110000，前 4 位为 1，24+4=/28。"},
+{m:"m2",t:"m",src:"pra",q:"下列属于 A 类地址的有？",o:["10.0.0.1","126.1.1.1","128.0.0.1","192.168.0.1"],a:[0,1],e:"A 类第一段 1–126；128 起是 B 类，192 起是 C 类。"},
+/* m3 路由 OSPF */
+{m:"m3",t:"s",src:"off",q:"OSPF 中，在广播型网络上负责与所有邻居交换链路状态信息的是？",o:["BDR","DR","ABR","ASBR"],a:[1],e:"DR（指定路由器）统一转发 LSA，减少邻接数量；BDR 是备份。",s:SRC_OFF},
+{m:"m3",t:"j",src:"off",q:"判断：路由器转发数据包时，若有多条匹配路由，选择掩码最长的一条。",o:["正确","错误"],a:[0],e:"最长掩码匹配原则：越具体越优先。",s:SRC_OFF},
+{m:"m3",t:"s",src:"pre",q:"在华为设备上，OSPF 路由的默认优先级（Preference）是？",o:["0","10","60","100"],a:[1],e:"直连 0、OSPF 10、静态 60、RIP 100，数字越小越优先。"},
+{m:"m3",t:"s",src:"pre",q:"默认路由的网络地址和掩码是？",o:["0.0.0.0/0","0.0.0.0/32","255.255.255.255/32","127.0.0.0/8"],a:[0],e:"0.0.0.0/0 匹配所有地址，是查不到具体路由时的兜底出口。"},
+{m:"m3",t:"s",src:"pra",q:"OSPF 靠什么报文建立和维持邻居关系？",o:["Hello 报文","LSA 报文","DD 报文","LSR 报文"],a:[0],e:"Hello 报文周期发送，用来发现和保活邻居。"},
+{m:"m3",t:"m",src:"pra",q:"影响 OSPF 接口 Cost 的因素有？",o:["接口带宽","参考带宽","接口 IP 地址","Router ID"],a:[0,1],e:"Cost=参考带宽/接口带宽；与 IP、RID 无关。"},
+/* m4 VLAN STP */
+{m:"m4",t:"s",src:"off",q:"交换机 Access 接口的特点是？",o:["可通过多个 VLAN","只属于一个 VLAN，一般接终端","必须携带 802.1Q 标签","只能接交换机"],a:[1],e:"Access 口接电脑等终端，只过一个 VLAN 且不带标签。",s:SRC_OFF},
+{m:"m4",t:"s",src:"off",q:"STP 中，选举根桥时比较的依据是？",o:["先比 MAC，相同比优先级","先比桥优先级，相同比 MAC 地址","只比端口号","只比跳数"],a:[1],e:"BID=优先级+MAC，先比优先级（越小越优），相同再比 MAC（越小越优）。",s:SRC_OFF},
+{m:"m4",t:"j",src:"pre",q:"判断：不同 VLAN 之间的主机可以直接通过二层交换机互相通信。",o:["正确","错误"],a:[1],e:"VLAN 间默认隔离，必须经三层设备（路由）才能互通。"},
+{m:"m4",t:"s",src:"pre",q:"Trunk 链路传输多个 VLAN 数据时，用什么来区分不同 VLAN？",o:["MAC 地址","802.1Q 标签","IP 地址","端口号"],a:[1],e:"Trunk 在帧中插入 802.1Q 标签标记所属 VLAN。"},
+{m:"m4",t:"s",src:"pra",q:"网络中出现广播风暴，最可能的原因是？",o:["VLAN 太多","二层环路且未启用 STP","IP 地址冲突","DNS 故障"],a:[1],e:"二层环路会让广播帧无限循环，形成广播风暴。"},
+{m:"m4",t:"m",src:"pra",q:"下列关于 VLAN 的说法正确的有？",o:["能隔离广播域","能提高安全性","同一 VLAN 必须在同一物理位置","划分可基于端口"],a:[0,1,3],e:"VLAN 是逻辑划分，与物理位置无关，可基于端口/MAC 等方式。"},
+/* m5 ACL */
+{m:"m5",t:"s",src:"off",q:"基本 ACL 的编号范围是？",o:["1000–1999","2000–2999","3000–3999","4000–4999"],a:[1],e:"基本 ACL 2000–2999，高级 ACL 3000–3999。",s:SRC_OFF},
+{m:"m5",t:"j",src:"off",q:"判断：ACL 规则匹配时按顺序逐条检查，命中后不再继续匹配后续规则。",o:["正确","错误"],a:[0],e:"ACL 是顺序匹配、首次命中即执行，这也是规则排序重要的原因。",s:SRC_OFF},
+{m:"m5",t:"s",src:"pre",q:"ACL 末尾存在一条隐含规则，其动作是？",o:["允许所有","拒绝所有","记录日志","随机处理"],a:[1],e:"隐含 deny any：没写允许的最终都会被拒绝，所以要记得写 permit。"},
+{m:"m5",t:"s",src:"pre",q:"ACL 中通配符掩码 0.0.0.255 表示？",o:["只检查最后一个字节","前三字节必须匹配，最后字节任意","全部任意","全部必须匹配"],a:[1],e:"通配符 0=必须匹配、1=任意；0.0.0.255 即只看前 24 位。"},
+{m:"m5",t:"s",src:"pra",q:"要禁止某主机访问服务器的 Telnet（23）服务，应使用？",o:["基本 ACL","高级 ACL","只能用防火墙","无法实现"],a:[1],e:"要按目的端口过滤，必须用能看端口的高级 ACL。"},
+{m:"m5",t:"m",src:"pra",q:"高级 ACL 可以匹配的字段有？",o:["源 IP","目的 IP","协议类型","目的端口号"],a:[0,1,2,3],e:"高级 ACL 五元组都能看：源/目的 IP、协议、源/目的端口。"},
+/* m6 NAT */
+{m:"m6",t:"s",src:"off",q:"NAPT 与基本 NAT 的主要区别是？",o:["NAPT 不转换地址","NAPT 同时转换 IP 地址和端口号","NAPT 只能一对一","NAPT 不需要转换表"],a:[1],e:"NAPT 靠端口复用，一个公网 IP 带多台内网主机。",s:SRC_OFF},
+{m:"m6",t:"j",src:"pre",q:"判断：NAT 可以加密数据流量，提高传输的机密性。",o:["正确","错误"],a:[1],e:"NAT 只做地址转换，没有加密功能；加密靠 IPSec 等。"},
+{m:"m6",t:"s",src:"pre",q:"公司内网服务器要固定地对外提供 Web 服务，最适合的 NAT 类型是？",o:["动态 NAT","NAPT","静态 NAT","不做 NAT"],a:[2],e:"静态 NAT 一对一固定映射，外网能稳定访问内网服务器。"},
+{m:"m6",t:"s",src:"pra",q:"NAT 主要解决的问题是？",o:["传输速度慢","IPv4 公网地址不足","路由环路","广播风暴"],a:[1],e:"私有地址+少量公网地址上网，缓解 IPv4 地址枯竭。"},
+{m:"m6",t:"s",src:"pra",q:"内网主机访问外网时，NAT 修改的是报文的？",o:["目的 IP","源 IP","源 MAC","目的 MAC"],a:[1],e:"出方向改源 IP 为公网地址；回包再改目的 IP 转回。"},
+{m:"m6",t:"m",src:"off",q:"下列关于 NAT 的说法正确的有？",o:["缓解 IPv4 地址不足","内网私有地址不能直接在公网路由","回包依赖转换表记录","NAT 能完全替代防火墙"],a:[0,1,2],e:"NAT 不是安全设备，不能替代防火墙。",s:SRC_OFF},
+/* m7 DHCP */
+{m:"m7",t:"s",src:"off",q:"DHCP 客户端首次获取地址时，发送的第一种报文是？",o:["Request","Offer","Discover","ACK"],a:[2],e:"DORA：Discover→Offer→Request→ACK，第一步是 Discover 广播找服务器。",s:SRC_OFF},
+{m:"m7",t:"s",src:"off",q:"DHCP Discover 报文的目的 IP 地址是？",o:["0.0.0.0","192.168.1.1","255.255.255.255","224.0.0.1"],a:[2],e:"客户端还没有地址，只能用广播 255.255.255.255 喊话。",s:SRC_OFF},
+{m:"m7",t:"j",src:"pre",q:"判断：DHCP 服务器和客户端不在同一网段时，可以通过 DHCP 中继转发请求。",o:["正确","错误"],a:[0],e:"广播过不了路由器，中继（通常在网关）负责跨网段转发。"},
+{m:"m7",t:"s",src:"pre",q:"DHCP 地址是有租期的，客户端通常在租期过半时做什么？",o:["释放地址","发送续租请求","重新广播 Discover","关机重启"],a:[1],e:"租期 50% 时单播向服务器续租，成功就继续用原地址。"},
+{m:"m7",t:"s",src:"pra",q:"DHCP 除了分配 IP 地址，还能下发的信息有？",o:["网关和 DNS 服务器","MAC 地址","主机名","VLAN 编号"],a:[0],e:"网关、DNS、域名等都可随地址一起下发。"},
+{m:"m7",t:"m",src:"pra",q:"DHCP DORA 流程包含的报文有？",o:["Discover","Offer","Request","ACK"],a:[0,1,2,3],e:"四步全对：发现、提供、请求、确认。"},
+/* m8 IPv6 */
+{m:"m8",t:"s",src:"off",q:"IPv6 地址的长度是？",o:["32 位","64 位","128 位","256 位"],a:[2],e:"IPv6 是 128 位，IPv4 是 32 位。",s:SRC_OFF},
+{m:"m8",t:"j",src:"off",q:"判断：IPv6 地址中，连续的零可以用 :: 缩写多次。",o:["正确","错误"],a:[1],e:":: 在一个地址中只能出现一次，否则无法确定补了几组 0。",s:SRC_OFF},
+{m:"m8",t:"s",src:"pre",q:"IPv6 的链路本地地址前缀是？",o:["2000::/3","fe80::/10","ff00::/8","::1/128"],a:[1],e:"fe80::/10 是链路本地；2000::/3 全球单播，ff00::/8 组播，::1 环回。"},
+{m:"m8",t:"s",src:"pre",q:"IPv6 中替代 ARP 功能的是？",o:["DHCPv6","ICMPv6 邻居发现","DNS","组播侦听"],a:[1],e:"IPv6 没有 ARP，用 ICMPv6 的 NS/NA 报文做邻居发现。"},
+{m:"m8",t:"s",src:"pra",q:"IPv6 中相当于 IPv4 中 127.0.0.1 的地址是？",o:["fe80::1","::1","::","2001::1"],a:[1],e:"::1 是 IPv6 环回地址。"},
+{m:"m8",t:"m",src:"pra",q:"下列关于 IPv6 的说法正确的有？",o:["没有广播","支持 SLAAC 自动配置","报文头比 IPv4 更简洁","地址数量远多于 IPv4"],a:[0,1,2,3],e:"四项都对：IPv6 用组播代替广播，支持无状态自动配置。"},
+/* m9 WLAN */
+{m:"m9",t:"s",src:"off",q:"2.4GHz 频段中互不重叠的信道组合是？",o:["1、2、3","1、6、11","2、7、12","1、5、9"],a:[1],e:"2.4G 必背：1、6、11 三个信道互不干扰。",s:SRC_OFF},
+{m:"m9",t:"s",src:"pre",q:"AC + 瘦 AP 架构中，负责集中管理和配置下发的是？",o:["AP","AC","交换机","路由器"],a:[1],e:"AC 统一管所有瘦 AP，AP 只负责收发无线信号。"},
+{m:"m9",t:"j",src:"pre",q:"判断：5GHz 频段相比 2.4GHz 穿墙能力更强。",o:["正确","错误"],a:[1],e:"正好反了：2.4G 穿墙好，5G 速率高但穿墙弱、覆盖近。"},
+{m:"m9",t:"s",src:"pra",q:"SSID 指的是？",o:["AP 的 MAC 地址","无线网络的名称","加密密码","信道编号"],a:[1],e:"SSID 是 Wi-Fi 名字；AP 的 MAC 是 BSSID。"},
+{m:"m9",t:"s",src:"pra",q:"AC 与瘦 AP 之间建立的隧道协议是？",o:["GRE","CAPWAP","L2TP","PPTP"],a:[1],e:"CAPWAP 是 AC 管理瘦 AP 的标准协议。"},
+{m:"m9",t:"m",src:"off",q:"下列关于 WLAN 的说法正确的有？",o:["胖 AP 可独立工作","瘦 AP 需配合 AC 使用","漫游指终端在 AP 间移动保持连接","WPA3 安全性高于 WPA2"],a:[0,1,2,3],e:"四项均正确，是 WLAN 高频考点。",s:SRC_OFF},
+/* m10 安全 */
+{m:"m10",t:"s",src:"off",q:"企业网络中，对外提供服务的服务器通常部署在防火墙的哪个区域？",o:["Trust","Untrust","DMZ","Local"],a:[2],e:"DMZ（隔离区）放 Web/邮件等对外服务器，内外都要设防。",s:SRC_OFF},
+{m:"m10",t:"s",src:"pre",q:"AAA 分别指的是？",o:["认证、授权、计费","加密、解密、备份","接入、汇聚、核心","检测、防御、响应"],a:[0],e:"AAA=Authentication 认证、Authorization 授权、Accounting 计费。"},
+{m:"m10",t:"j",src:"pre",q:"判断：防火墙默认策略是允许所有未明确拒绝的流量通过。",o:["正确","错误"],a:[1],e:"防火墙默认拒绝，未被策略明确允许的流量不放行。"},
+{m:"m10",t:"s",src:"pra",q:"DDoS 攻击的主要手段是？",o:["破解密码","大量流量淹没目标使其无法服务","篡改网页","窃听数据"],a:[1],e:"DDoS 用海量请求堵门，让正常用户进不来。"},
+{m:"m10",t:"s",src:"pra",q:"IPSec VPN 主要提供的安全能力不包括？",o:["数据加密","完整性校验","身份验证","路由选路"],a:[3],e:"IPSec 管安全不管选路；选路是路由协议的事。"},
+{m:"m10",t:"m",src:"off",q:"下列属于常见网络安全威胁的有？",o:["钓鱼攻击","中间人攻击","DDoS 攻击","端口扫描"],a:[0,1,2,3],e:"四项都是基础安全必考的攻击类型。",s:SRC_OFF},
+/* m11 VRP */
+{m:"m11",t:"s",src:"off",q:"在华为设备上查看路由表的命令是？",o:["display vlan","display ip routing-table","show ip route","display interface brief"],a:[1],e:"华为 VRP 用 display ip routing-table；show 是友商命令风格。",s:SRC_OFF},
+{m:"m11",t:"j",src:"off",q:"判断：在系统视图下修改配置后，若不执行 save，设备重启后配置会丢失。",o:["正确","错误"],a:[0],e:"配置只在内存里，save 才写入存储；改完必 save。",s:SRC_OFF},
+{m:"m11",t:"s",src:"pre",q:"从用户视图进入系统视图的命令是？",o:["enable","system-view","configure terminal","super"],a:[1],e:"system-view 进系统视图，提示符由 < > 变为 [ ]。"},
+{m:"m11",t:"s",src:"pre",q:"要删除一条已配置的命令，应在其前面加？",o:["no","delete","undo","remove"],a:[2],e:"VRP 用 undo 删除/恢复默认，如 undo shutdown 打开接口。"},
+{m:"m11",t:"s",src:"pra",q:"查看设备当前生效配置的命令是？",o:["display current-configuration","display saved-configuration","display version","display users"],a:[0],e:"current 是当前运行配置；saved 是已保存的启动配置。"},
+{m:"m11",t:"m",src:"pra",q:"下列属于 display 类查看命令的有？",o:["display vlan","display ospf peer","display acl all","save"],a:[0,1,2],e:"save 是保存命令，不是查看；其余都是 display 查看类。"}
+];
+Q.forEach(function(q,i){q.id="q"+(i+1);});
+var MODNAME={}; MODULES.forEach(function(m){MODNAME[m.id]=m.title;});
+
+/* ============ 计划与清单 ============ */
+var PLAN=[
+{d:"12 月 2 日（今晚）· 打地基",items:["看完模块 1–2 速记图：OSI/TCP-IP、子网划分，子网题必须会手算","刷模块 1–2 的题（先做官方往年题，再做预测题）","装好比赛 PC 客户端，点测试链接确认账号有考试权限（显示“距离考试 X 天”才算有权限）","把错题本里的错题重看一遍解析"]},
+{d:"12 月 3 日 · 路由与交换主攻",items:["看完模块 3–4 速记图：OSPF、VLAN/STP","刷模块 3–4 全部题，OSPF 的 DR 选举和路由优先级背熟","看完模块 11 VRP 命令，display 类命令默写一遍","睡前清一遍错题本"]},
+{d:"12 月 4 日 · 补齐短板 + 模拟",items:["看完模块 5–10 速记图：ACL、NAT、DHCP、IPv6、WLAN、安全","刷模块 5–10 的题，重点先刷官方往年题","限时自测：从题库随机刷 40 分钟不停，练答题速度（正式考试 200 题/90 分钟，平均 27 秒一题）","晚上只看错题本和每个模块的易错提醒，不学新东西"]},
+{d:"12 月 5 日（上午）· 收尾",items:["把错题本刷到清空为止","每个模块的图快速扫一遍，只看加粗句","午饭后出发去浦口，14:30 前从学校出发","16:00 前到揽江楼进考场，完成实名核验和权限确认"]}];
+var CHECKS={
+"check-1":["电脑 + 鼠标 + 充电器（只支持 PC 客户端比赛）","身份证（实名认证核验，没带进不了场）","提前装好比赛客户端并登录测试过","关掉微信、QQ、杀毒软件等会弹窗/切屏的软件"],
+"check-2":["提前 30 分钟进入比赛界面，完成参赛权限核验","确认屏幕共享正常（无屏幕共享组委会有权取消成绩）","确认电量和现场网络正常，充电器插好","核对登录账号与报名账号一致，赛项是“网络”"],
+"check-3":["切屏超过 3 次会被系统强制交卷——考试中绝不切出去","3 人分别独立作答、交 3 份答卷，不能互相商量","每人只有一次比赛机会，异常交卷不补考","16:30 准时开始、18:00 按时结束，卡好时间分配"]};
+
+/* ============ 状态（localStorage） ============ */
+var KEY="ict-net-review-v1";
+var store={ans:{},plan:{},chk:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var p=JSON.parse(raw); if(p&&p.ans)store=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function isWrong(qid){var r=store.ans[qid]; return r&&!r.correct;}
+function wrongIds(){return Q.filter(function(q){return isWrong(q.id);}).map(function(q){return q.id;});}
+
+/* ============ 渲染：模块 ============ */
+var modSel=document.getElementById("f-mod");
+MODULES.forEach(function(m){
+  var o=document.createElement("option"); o.value=m.id; o.textContent=m.no+". "+m.title; modSel.appendChild(o);
+});
+document.getElementById("modules").innerHTML=MODULES.map(function(m){
+  var cells=m.points.map(function(p){return '<div class="cell"><b class="t">'+p[0]+'</b>'+p[1]+'</div>';}).join("");
+  return '<article class="mod"><h3><span class="no">'+m.no+'</span>'+m.title+'</h3><div class="diagram">'+m.fig+'</div><div class="kv">'+cells+'</div><div class="warn">⚠️ <b>易错提醒：</b>'+m.warn+'</div></article>';
+}).join("");
+
+/* ============ 渲染：题目卡片 ============ */
+var LET=["A","B","C","D","E","F"];
+var SRCBADGE={off:'<span class="badge b-off">官方往年题</span>',pre:'<span class="badge b-pre">自编预测题</span>',pra:'<span class="badge b-pra">自编练习题</span>'};
+var TYPEBADGE={j:"判断题",s:"单选题",m:"多选题"};
+function cardHTML(q,inWrong){
+  var r=store.ans[q.id];
+  var opts=q.o.map(function(t,i){
+    var cls="opt",dis="";
+    if(r){dis=" disabled";
+      if(q.a.indexOf(i)>=0)cls+=" right";
+      else if(r.sel.indexOf(i)>=0)cls+=" wrong";
+    }else if(q.t==="m"){cls+="";}
+    return '<button class="'+cls+'" data-q="'+q.id+'" data-i="'+i+'"'+dis+'>'+LET[i]+'. '+t+'</button>';
+  }).join("");
+  var verdict=r?(r.correct?'<span class="verdict ok">✅ 答对了</span>':'<span class="verdict bad">❌ 答错了</span> 正确答案：'+q.a.map(function(i){return LET[i];}).join("、")):"";
+  var expl=r?'<div class="expl show">'+verdict+'<div style="margin-top:6px">'+q.e+'</div>'+(q.s?'<div class="src">来源：'+q.s+'</div>':"")+'</div>':"";
+  var btn=q.t==="m"&&!r?'<div class="row"><button class="btn primary small" data-submit="'+q.id+'">提交答案</button></div>':"";
+  return '<article class="q" id="card-'+q.id+'"><div class="meta">'+SRCBADGE[q.src]+'<span class="badge b-type">'+TYPEBADGE[q.t]+'</span><span class="badge b-mod">'+MODNAME[q.m]+'</span></div><p class="stem">'+q.q+'</p><div class="opts">'+opts+'</div>'+btn+expl+'</article>';
+}
+var pending={}; /* 多选未提交的选择 */
+function renderQuiz(){
+  var fs=document.getElementById("f-src").value, fm=document.getElementById("f-mod").value, fst=document.getElementById("f-state").value;
+  var list=Q.filter(function(q){
+    if(fs&&q.src!==fs)return false;
+    if(fm&&q.m!==fm)return false;
+    if(fst==="todo"&&store.ans[q.id])return false;
+    if(fst==="done"&&!store.ans[q.id])return false;
+    return true;
+  });
+  var done=Q.filter(function(q){return store.ans[q.id];}).length;
+  var right=Q.filter(function(q){return store.ans[q.id]&&store.ans[q.id].correct;}).length;
+  document.getElementById("quiz-stats").innerHTML=
+    '<span class="stat">总题量 <b>'+Q.length+'</b></span><span class="stat">已做 <b>'+done+'</b></span><span class="stat">答对 <b>'+right+'</b></span><span class="stat">正确率 <b>'+(done?Math.round(right/done*100):0)+'%</b></span><span class="stat">错题 <b>'+wrongIds().length+'</b></span>';
+  document.getElementById("quiz-list").innerHTML=list.length?list.map(function(q){return cardHTML(q,false);}).join(""):'<div class="empty">这个筛选下没有题目，换个条件试试。</div>';
+  document.getElementById("wrong-count").textContent=wrongIds().length?"("+wrongIds().length+")":"";
+  bindCards(document.getElementById("quiz-list"));
+}
+function renderWrong(){
+  var ids=wrongIds();
+  var list=Q.filter(function(q){return ids.indexOf(q.id)>=0;});
+  document.getElementById("wrong-list").innerHTML=list.length?list.map(function(q){return cardHTML(q,true);}).join(""):'<div class="empty">🎉 错题本是空的。刷题答错的题会自动出现在这里。</div>';
+  bindCards(document.getElementById("wrong-list"));
+}
+function judge(q,sel){
+  var correct=sel.length===q.a.length&&sel.every(function(i){return q.a.indexOf(i)>=0;});
+  store.ans[q.id]={sel:sel.slice(),correct:correct}; save();
+  renderQuiz(); renderWrong();
+}
+function bindCards(root){
+  if(!root)return;
+  root.querySelectorAll(".opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      var q=Q.find(function(x){return x.id===b.getAttribute("data-q");});
+      var i=parseInt(b.getAttribute("data-i"),10);
+      if(store.ans[q.id]){ /* 已判分：点错题卡可重答 */
+        if(root.id==="wrong-list"){delete store.ans[q.id]; save(); renderQuiz(); renderWrong();}
+        return;
+      }
+      if(q.t==="m"){
+        var s=pending[q.id]||(pending[q.id]=[]);
+        var k=s.indexOf(i); if(k>=0)s.splice(k,1); else s.push(i);
+        b.classList.toggle("sel",s.indexOf(i)>=0);
+      }else{ judge(q,[i]); }
+    });
+  });
+  root.querySelectorAll("[data-submit]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var q=Q.find(function(x){return x.id===b.getAttribute("data-submit");});
+      var s=pending[q.id]||[];
+      if(!s.length){b.textContent="先选至少一个选项"; return;}
+      delete pending[q.id]; judge(q,s);
+    });
+  });
+}
+["f-src","f-mod","f-state"].forEach(function(id){document.getElementById(id).addEventListener("change",renderQuiz);});
+document.getElementById("btn-reset").addEventListener("click",function(){
+  store.ans={}; pending={}; save(); renderQuiz(); renderWrong();
+});
+
+/* ============ 渲染：计划与清单 ============ */
+function renderChecks(containerId,items,ns){
+  var el=document.getElementById(containerId);
+  el.innerHTML=items.map(function(t,i){
+    var k=ns+"-"+i, on=!!store[ns==="plan"?"plan":"chk"][k];
+    return '<label class="check'+(on?" done":"")+'"><input type="checkbox" data-ns="'+ns+'" data-k="'+k+'"'+(on?" checked":"")+'><span>'+t+'</span></label>';
+  }).join("");
+  el.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var bag=cb.getAttribute("data-ns")==="plan"?"plan":"chk";
+      store[bag][cb.getAttribute("data-k")]=cb.checked; save();
+      cb.closest(".check").classList.toggle("done",cb.checked);
+    });
+  });
+}
+document.getElementById("plan-list").innerHTML=PLAN.map(function(d,i){
+  return '<div class="plan-day"><h3>'+d.d+'</h3><div id="plan-'+i+'"></div></div>';
+}).join("");
+PLAN.forEach(function(d,i){renderChecks("plan-"+i,d.items,"plan");});
+Object.keys(CHECKS).forEach(function(id){renderChecks(id,CHECKS[id],"chk");});
+
+/* ============ 页签 ============ */
+document.getElementById("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-tab]"); if(!b)return;
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.querySelectorAll("section.page").forEach(function(s){s.classList.toggle("on",s.id==="page-"+b.getAttribute("data-tab"));});
+  window.scrollTo({top:0});
+});
+
+/* ============ 倒计时 ============ */
+var target=new Date("2026-12-05T16:30:00+08:00").getTime();
+function tick(){
+  var diff=target-Date.now(), el=document.getElementById("cd"), note=document.getElementById("cd-note");
+  if(diff<=0){el.innerHTML='<div class="cd"><div class="n">已开考</div><div class="u">稳住，按平时节奏答</div></div>'; note.textContent="比赛进行中（16:30–18:00）。先易后难，不会的先跳过。"; return;}
+  var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),mi=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+  el.innerHTML=[ [d,"天"],[h,"小时"],[mi,"分"],[s,"秒"] ].map(function(x){return '<div class="cd"><div class="n">'+x[0]+'</div><div class="u">'+x[1]+'</div></div>';}).join("");
+  note.textContent="距 12 月 5 日 16:30 开考。200 题 90 分钟，平均一题只有 27 秒——刷题时记得练速度。";
+}
+tick(); setInterval(tick,1000);
+
+/* ============ 导出单文件 ============ */
+document.getElementById("btn-export").addEventListener("click",function(){
+  var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="wangluo-saidao-fuxi.html"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+
+renderQuiz(); renderWrong();
+</script>
+</body>
+</html>
