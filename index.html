@@ -114,6 +114,7 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid va
   <nav class="tabs" id="tabs">
     <button data-tab="learn" class="on">📖 知识点速记</button>
     <button data-tab="quiz">✏️ 刷题</button>
+    <button data-tab="extra">📝 加练题</button>
     <button data-tab="wrong">📕 错题本 <span id="wrong-count"></span></button>
     <button data-tab="plan">🗓️ 3 天计划</button>
     <button data-tab="day">🎒 比赛当天</button>
@@ -136,6 +137,13 @@ footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid va
     </div>
     <div class="stats" id="quiz-stats"></div>
     <div id="quiz-list"></div>
+  </section>
+
+  <section class="page" id="page-extra">
+    <h2 class="sec">加练题：补充题库</h2>
+    <p class="sub">在原 66 题之外补充的练习题，按模块刷，答完立刻判分看解析；答错同样进错题本。</p>
+    <div class="stats" id="extra-stats"></div>
+    <div id="extra-list"></div>
   </section>
 
   <section class="page" id="page-wrong">
@@ -290,7 +298,63 @@ var Q=[
 {m:"m11",t:"s",src:"pre",q:"从用户视图进入系统视图的命令是？",o:["enable","system-view","configure terminal","super"],a:[1],e:"system-view 进系统视图，提示符由 < > 变为 [ ]。"},
 {m:"m11",t:"s",src:"pre",q:"要删除一条已配置的命令，应在其前面加？",o:["no","delete","undo","remove"],a:[2],e:"VRP 用 undo 删除/恢复默认，如 undo shutdown 打开接口。"},
 {m:"m11",t:"s",src:"pra",q:"查看设备当前生效配置的命令是？",o:["display current-configuration","display saved-configuration","display version","display users"],a:[0],e:"current 是当前运行配置；saved 是已保存的启动配置。"},
-{m:"m11",t:"m",src:"pra",q:"下列属于 display 类查看命令的有？",o:["display vlan","display ospf peer","display acl all","save"],a:[0,1,2],e:"save 是保存命令，不是查看；其余都是 display 查看类。"}
+{m:"m11",t:"m",src:"pra",q:"下列属于 display 类查看命令的有？",o:["display vlan","display ospf peer","display acl all","save"],a:[0,1,2],e:"save 是保存命令，不是查看；其余都是 display 查看类。"},
+/* ===== 加练题（补充题库） ===== */
+/* m1 网络基础 */
+{m:"m1",t:"s",src:"pra",x:1,q:"TCP 三次握手的作用是？",o:["建立可靠连接并同步序列号","加密数据","分配 IP 地址","解析域名"],a:[0],e:"三次握手建立连接、同步双方序列号，为可靠传输做准备。"},
+{m:"m1",t:"j",src:"pra",x:1,q:"判断：以太网帧的最小长度是 64 字节。",o:["正确","错误"],a:[0],e:"以太网帧最小 64 字节，不足要填充。"},
+{m:"m1",t:"s",src:"pra",x:1,q:"下列哪种线缆用于连接电脑和交换机？",o:["交叉线","直通线","反转线","同轴线"],a:[1],e:"不同设备之间用直通线；同类设备用交叉线。"},
+{m:"m1",t:"m",src:"pre",x:1,q:"下列属于应用层协议的有？",o:["HTTP","FTP","TCP","DNS"],a:[0,1,3],e:"HTTP、FTP、DNS 是应用层；TCP 是传输层。"},
+/* m2 子网 */
+{m:"m2",t:"s",src:"pra",x:1,q:"192.168.1.200/27 的广播地址是？",o:["192.168.1.191","192.168.1.223","192.168.1.255","192.168.1.207"],a:[1],e:"/27 块大小 32，200 在 192–223 段，广播是段尾 223。"},
+{m:"m2",t:"s",src:"pra",x:1,q:"10.0.0.0/8 划分成 /24 子网，可以划分多少个？",o:["256","65536","16","1024"],a:[1],e:"借 16 位做子网位，2^16=65536 个。"},
+{m:"m2",t:"j",src:"pre",x:1,q:"判断：172.15.1.1 是私有 IP 地址。",o:["正确","错误"],a:[1],e:"私有段是 172.16–172.31，172.15 不在范围内。"},
+{m:"m2",t:"m",src:"pra",x:1,q:"下列掩码与前缀对应正确的有？",o:["255.255.255.128 → /25","255.255.255.224 → /27","255.255.255.248 → /29","255.255.255.252 → /30"],a:[0,1,2,3],e:"尾数 128/224/248/252 分别对应 /25、/27、/29、/30，全对。"},
+/* m3 路由/OSPF */
+{m:"m3",t:"s",src:"pra",x:1,q:"OSPF 协议的 IP 协议号是？",o:["6","17","89","1"],a:[2],e:"OSPF 直接跑在 IP 上，协议号 89；6 是 TCP，17 是 UDP，1 是 ICMP。"},
+{m:"m3",t:"s",src:"pre",x:1,q:"路由器收到去往同一目的地的多条路由，选路顺序是？",o:["先比 Cost 再比掩码","最长掩码 → 优先级 → Cost","先比优先级再比掩码","随机选"],a:[1],e:"最长掩码匹配优先，其次路由优先级，最后 Cost。"},
+{m:"m3",t:"j",src:"pra",x:1,q:"判断：OSPF 的 Hello 报文用于发现和维护邻居关系。",o:["正确","错误"],a:[0],e:"Hello 周期发送，用于发现邻居、保活和 DR/BDR 选举。"},
+{m:"m3",t:"m",src:"pra",x:1,q:"下列关于静态路由的说法正确的有？",o:["由管理员手工配置","默认优先级 60","能自动适应拓扑变化","适合小规模网络"],a:[0,1,3],e:"静态路由手工配、默认优先级 60、适合小网；拓扑变了不会自动更新。"},
+/* m4 VLAN/STP */
+{m:"m4",t:"s",src:"pra",x:1,q:"VLAN 的主要作用是？",o:["提高带宽","隔离广播域","加密流量","分配 IP"],a:[1],e:"VLAN 把一台交换机逻辑分成多个广播域，隔离广播。"},
+{m:"m4",t:"s",src:"pra",x:1,q:"STP 中根桥的选举依据是？",o:["端口带宽","桥 ID（优先级+MAC）","VLAN 数量","接口 IP"],a:[1],e:"比 BID：优先级越小越优先，相同比 MAC 越小。"},
+{m:"m4",t:"j",src:"pra",x:1,q:"判断：Trunk 口可以同时承载多个 VLAN 的流量。",o:["正确","错误"],a:[0],e:"Trunk 靠 802.1Q 标签区分不同 VLAN。"},
+{m:"m4",t:"m",src:"pre",x:1,q:"下列关于 Access 口的说法正确的有？",o:["只属于一个 VLAN","常用于连接终端电脑","可以承载多个 VLAN","发出的帧不带标签"],a:[0,1,3],e:"Access 口只属一个 VLAN、接终端、帧不带标签；承载多 VLAN 是 Trunk。"},
+/* m5 ACL */
+{m:"m5",t:"s",src:"pra",x:1,q:"基本 ACL 的编号范围是？",o:["1000–1999","2000–2999","3000–3999","4000–4999"],a:[1],e:"基本 ACL 2000–2999，高级 3000–3999，二层 4000–4999。"},
+{m:"m5",t:"s",src:"pre",x:1,q:"通配符掩码 0.0.0.255 表示？",o:["精确匹配一台主机","前三段必须匹配、最后一段任意","全部任意","只匹配最后一段"],a:[1],e:"0 表示必须匹配，255 表示不管；0.0.0.255 即前三段固定、末段任意。"},
+{m:"m5",t:"j",src:"pra",x:1,q:"判断：ACL 规则按顺序从上往下匹配，第一条命中就执行。",o:["正确","错误"],a:[0],e:"顺序匹配、命中即执行，最后隐含拒绝全部。"},
+{m:"m5",t:"m",src:"pra",x:1,q:"高级 ACL 可以匹配的字段有？",o:["源 IP","目的 IP","协议类型","目的端口"],a:[0,1,2,3],e:"高级 ACL 全能看：源/目的 IP、协议、源/目的端口。"},
+/* m6 NAT */
+{m:"m6",t:"s",src:"pra",x:1,q:"Easy IP 的特点是？",o:["一对一固定映射","借用出接口 IP 做 NAPT","需要单独地址池","只转换端口不转换 IP"],a:[1],e:"Easy IP 直接用出接口公网 IP 做多对一转换，不用配地址池。"},
+{m:"m6",t:"s",src:"pra",x:1,q:"内网主机经 NAT 上网，回包时 NAT 修改的是？",o:["源 IP","目的 IP","源 MAC","目的 MAC"],a:[1],e:"出门改源地址，回家按转换表把目的地址改回内网地址。"},
+{m:"m6",t:"j",src:"pra",x:1,q:"判断：NAT 可以隐藏内网地址结构。",o:["正确","错误"],a:[0],e:"外部只能看到转换后的公网地址，看不到内网编址。"},
+{m:"m6",t:"m",src:"pre",x:1,q:"下列关于 NAPT 的说法正确的有？",o:["多个内网 IP 共用一个公网 IP","靠端口号区分不同主机","一对一固定映射","家用路由器常用"],a:[0,1,3],e:"NAPT 多对一、靠端口区分；一对一固定是静态 NAT。"},
+/* m7 DHCP */
+{m:"m7",t:"s",src:"pra",x:1,q:"DHCP 客户端首次获取地址的四个步骤顺序是？",o:["Offer→Discover→ACK→Request","Discover→Offer→Request→ACK","Request→Discover→Offer→ACK","Discover→Request→Offer→ACK"],a:[1],e:"DORA：Discover、Offer、Request、ACK。"},
+{m:"m7",t:"s",src:"pra",x:1,q:"DHCP 服务器使用的 UDP 端口是？",o:["53","67","68","69"],a:[1],e:"服务器 67、客户端 68；53 是 DNS。"},
+{m:"m7",t:"j",src:"pre",x:1,q:"判断：DHCP 租期过 50% 时客户端开始续租。",o:["正确","错误"],a:[0],e:"50% 向原服务器单播续租，87.5% 广播续租。"},
+{m:"m7",t:"m",src:"pra",x:1,q:"下列关于 DHCP 中继的说法正确的有？",o:["解决跨网段获取地址","一般部署在网关上","把广播请求单播转发给服务器","服务器必须和客户端同网段"],a:[0,1,2],e:"中继在网关上把广播请求单播转发给服务器，正是为了解决不同网段。"},
+/* m8 IPv6 */
+{m:"m8",t:"s",src:"pra",x:1,q:"IPv6 地址 2001:db8::1 中，:: 表示？",o:["省略的端口","连续的全 0 组","组播标记","环回"],a:[1],e:":: 缩写连续的全 0 组，且只能用一次。"},
+{m:"m8",t:"s",src:"pra",x:1,q:"IPv6 中替代 ARP 的机制是？",o:["DHCPv6","NDP 邻居发现","SLAAC","NAT64"],a:[1],e:"NDP 基于 ICMPv6，负责邻居发现、地址解析和重复地址检测。"},
+{m:"m8",t:"j",src:"pre",x:1,q:"判断：IPv6 地址中 :: 可以出现多次。",o:["正确","错误"],a:[1],e:":: 只能用一次，否则无法还原原始地址。"},
+{m:"m8",t:"m",src:"pra",x:1,q:"下列属于 IPv6 地址类型的有？",o:["单播","组播","广播","任播"],a:[0,1,3],e:"IPv6 有单播、组播、任播，没有广播。"},
+/* m9 WLAN */
+{m:"m9",t:"s",src:"pra",x:1,q:"802.11ax 对应的 Wi-Fi 代际是？",o:["Wi-Fi 4","Wi-Fi 5","Wi-Fi 6","Wi-Fi 7"],a:[2],e:"802.11ax = Wi-Fi 6；802.11ac = Wi-Fi 5。"},
+{m:"m9",t:"s",src:"pra",x:1,q:"AC 与瘦 AP 之间管理流量的隧道协议是？",o:["GRE","CAPWAP","L2TP","IPSec"],a:[1],e:"CAPWAP 是 AC 管理瘦 AP 的标准协议。"},
+{m:"m9",t:"j",src:"pre",x:1,q:"判断：5GHz 频段穿墙能力比 2.4GHz 强。",o:["正确","错误"],a:[1],e:"频率越高穿墙越弱；2.4GHz 穿墙好但速度慢。"},
+{m:"m9",t:"m",src:"pra",x:1,q:"下列关于 SSID 和 BSSID 的说法正确的有？",o:["SSID 是无线网络名称","BSSID 是 AP 的 MAC 地址","一个 SSID 可以对应多个 BSSID","SSID 和 BSSID 是一回事"],a:[0,1,2],e:"SSID 是网络名，一个 SSID 可由多个 AP（多个 BSSID）共同提供。"},
+/* m10 安全 */
+{m:"m10",t:"s",src:"pra",x:1,q:"防火墙安全区域优先级最高的是？",o:["Trust","DMZ","Local","Untrust"],a:[2],e:"Local 100 > Trust 85 > DMZ 50 > Untrust 5。"},
+{m:"m10",t:"s",src:"pra",x:1,q:"IPSec 中负责加密的协议是？",o:["AH","ESP","IKE","GRE"],a:[1],e:"ESP 提供加密和完整性；AH 只验完整性不加密。"},
+{m:"m10",t:"j",src:"pre",x:1,q:"判断：防火墙默认允许所有未明确拒绝的流量通过。",o:["正确","错误"],a:[1],e:"防火墙默认拒绝未明确允许的流量（白名单逻辑）。"},
+{m:"m10",t:"m",src:"pra",x:1,q:"AAA 包含的内容有？",o:["认证","授权","计费","加密"],a:[0,1,2],e:"AAA = Authentication、Authorization、Accounting，不含加密。"},
+/* m11 VRP */
+{m:"m11",t:"s",src:"pra",x:1,q:"在 VRP 中进入系统视图的命令是？",o:["system","system-view","enable","configure"],a:[1],e:"华为 VRP 用 system-view 进入系统视图。"},
+{m:"m11",t:"s",src:"pra",x:1,q:"保存当前配置的命令是？",o:["write","save","commit","backup"],a:[1],e:"VRP 保存配置用 save；write 是其他厂商的命令。"},
+{m:"m11",t:"j",src:"pra",x:1,q:"判断：undo 命令可以删除一条已配置的命令。",o:["正确","错误"],a:[0],e:"undo + 原命令即删除该配置。"},
+{m:"m11",t:"m",src:"pre",x:1,q:"下列属于查看类命令的有？",o:["display ip routing-table","display interface","display vlan","system-view"],a:[0,1,2],e:"display 开头都是查看；system-view 是进入系统视图。"},
 ];
 Q.forEach(function(q,i){q.id="q"+(i+1);});
 var MODNAME={}; MODULES.forEach(function(m){MODNAME[m.id]=m.title;});
@@ -347,16 +411,17 @@ var pending={}; /* 多选未提交的选择 */
 function renderQuiz(){
   var fs=document.getElementById("f-src").value, fm=document.getElementById("f-mod").value, fst=document.getElementById("f-state").value;
   var list=Q.filter(function(q){
+    if(q.x)return false;
     if(fs&&q.src!==fs)return false;
     if(fm&&q.m!==fm)return false;
     if(fst==="todo"&&store.ans[q.id])return false;
     if(fst==="done"&&!store.ans[q.id])return false;
     return true;
   });
-  var done=Q.filter(function(q){return store.ans[q.id];}).length;
-  var right=Q.filter(function(q){return store.ans[q.id]&&store.ans[q.id].correct;}).length;
+  var done=Q.filter(function(q){return !q.x&&store.ans[q.id];}).length;
+  var right=Q.filter(function(q){return !q.x&&store.ans[q.id]&&store.ans[q.id].correct;}).length;
   document.getElementById("quiz-stats").innerHTML=
-    '<span class="stat">总题量 <b>'+Q.length+'</b></span><span class="stat">已做 <b>'+done+'</b></span><span class="stat">答对 <b>'+right+'</b></span><span class="stat">正确率 <b>'+(done?Math.round(right/done*100):0)+'%</b></span><span class="stat">错题 <b>'+wrongIds().length+'</b></span>';
+    '<span class="stat">总题量 <b>'+Q.filter(function(q){return !q.x;}).length+'</b></span><span class="stat">已做 <b>'+done+'</b></span><span class="stat">答对 <b>'+right+'</b></span><span class="stat">正确率 <b>'+(done?Math.round(right/done*100):0)+'%</b></span><span class="stat">错题 <b>'+wrongIds().length+'</b></span>';
   document.getElementById("quiz-list").innerHTML=list.length?list.map(function(q){return cardHTML(q,false);}).join(""):'<div class="empty">这个筛选下没有题目，换个条件试试。</div>';
   document.getElementById("wrong-count").textContent=wrongIds().length?"("+wrongIds().length+")":"";
   bindCards(document.getElementById("quiz-list"));
@@ -367,10 +432,19 @@ function renderWrong(){
   document.getElementById("wrong-list").innerHTML=list.length?list.map(function(q){return cardHTML(q,true);}).join(""):'<div class="empty">🎉 错题本是空的。刷题答错的题会自动出现在这里。</div>';
   bindCards(document.getElementById("wrong-list"));
 }
+function renderExtra(){
+  var list=Q.filter(function(q){return q.x;});
+  var done=list.filter(function(q){return store.ans[q.id];}).length;
+  var right=list.filter(function(q){return store.ans[q.id]&&store.ans[q.id].correct;}).length;
+  document.getElementById("extra-stats").innerHTML=
+    '<span class="stat">加练题量 <b>'+list.length+'</b></span><span class="stat">已做 <b>'+done+'</b></span><span class="stat">答对 <b>'+right+'</b></span><span class="stat">正确率 <b>'+(done?Math.round(right/done*100):0)+'%</b></span>';
+  document.getElementById("extra-list").innerHTML=list.map(function(q){return cardHTML(q,false);}).join("");
+  bindCards(document.getElementById("extra-list"));
+}
 function judge(q,sel){
   var correct=sel.length===q.a.length&&sel.every(function(i){return q.a.indexOf(i)>=0;});
   store.ans[q.id]={sel:sel.slice(),correct:correct}; save();
-  renderQuiz(); renderWrong();
+  renderQuiz(); renderWrong(); renderExtra();
 }
 function bindCards(root){
   if(!root)return;
@@ -379,7 +453,7 @@ function bindCards(root){
       var q=Q.find(function(x){return x.id===b.getAttribute("data-q");});
       var i=parseInt(b.getAttribute("data-i"),10);
       if(store.ans[q.id]){ /* 已判分：点错题卡可重答 */
-        if(root.id==="wrong-list"){delete store.ans[q.id]; save(); renderQuiz(); renderWrong();}
+        if(root.id==="wrong-list"){delete store.ans[q.id]; save(); renderQuiz(); renderWrong(); renderExtra();}
         return;
       }
       if(q.t==="m"){
@@ -400,7 +474,7 @@ function bindCards(root){
 }
 ["f-src","f-mod","f-state"].forEach(function(id){document.getElementById(id).addEventListener("change",renderQuiz);});
 document.getElementById("btn-reset").addEventListener("click",function(){
-  store.ans={}; pending={}; save(); renderQuiz(); renderWrong();
+  store.ans={}; pending={}; save(); renderQuiz(); renderWrong(); renderExtra();
 });
 
 /* ============ 渲染：计划与清单 ============ */
@@ -452,7 +526,7 @@ document.getElementById("btn-export").addEventListener("click",function(){
   setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 });
 
-renderQuiz(); renderWrong();
+renderQuiz(); renderWrong(); renderExtra();
 </script>
 </body>
 </html>
